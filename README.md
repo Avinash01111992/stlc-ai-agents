@@ -37,8 +37,8 @@ The system is organised into five layers:
 | Layer | Components |
 |---|---|
 | **Presentation** | Next.js API routes, Chat + Streaming Progress, Task Cards (TestCasePicker, TestDataWorkbench, AutomationDataReview, Parameterize, DynamicValues, TextExecutionPanel, TestDesignResults, AppSignIn) |
-| **Orchestration** | Workflow Checkpoint Storage, pause/resume/HITL, Orchestrator + Executor, LLM intent router, shared context memory, Agent Registry |
-| **Agent** | Test Data Agent, Test Design Agent, Automation Agent, Test Execution Agent, Healer / Bug Drafter / Screenshot Reviewer |
+| **Orchestration** | **Microsoft Agent Framework (MAF)** — Workflow Checkpoint Storage, pause/resume/HITL, Orchestrator + Executor, LLM intent router, shared context memory, Agent Registry |
+| **Agent** | MAF-based specialist agents — Test Data Agent, Test Design Agent, Automation Agent, Test Execution Agent, Healer / Bug Drafter / Screenshot Reviewer |
 | **Tool & Integration** | Playwright Runner, ADO MCP + REST, Playwright Test MCP, ADO Publisher |
 | **Data & Platform** | Azure AI Foundry, Dataset Store (SQLite → Azure SQL), Plans / Scripts / Manifests / Evidence, Azure DevOps |
 
@@ -162,11 +162,11 @@ feature/* branch
 ## Tech stack
 
 ### AI & Agents
-- **Microsoft Agent Framework (MAF)** — open-source SDK and runtime for multi-agent orchestration (.NET + Python), used to build and coordinate the specialist agents
-- Azure AI Foundry (gpt-5.4), hosted Test Design agent
-- LLM intent classification and specialist agent routing
-- MCP (Model Context Protocol) for Playwright and Azure DevOps
-- AG-UI protocol for real-time agent-to-UI streaming (natively supported by MAF)
+- **Microsoft Agent Framework (MAF)** — open-source SDK and runtime for multi-agent orchestration (.NET + Python); provides the Orchestrator, Executor, Agent Registry, Checkpoint/Resume, HITL gates and shared context memory shown in the layered architecture diagram
+- Azure AI Foundry (gpt-5.4) — LLM calls and hosted Test Design agent
+- LLM intent router — classifies each message to `test_design | automation | test_data | execution | general` and hands off to the right MAF agent
+- MCP (Model Context Protocol) — for Playwright (planning + generation) and Azure DevOps integration
+- AG-UI protocol — real-time agent-to-UI streaming (natively supported by MAF)
 
 ### Frontend & Streaming
 - Next.js, CopilotKit, AG-UI streaming protocol
