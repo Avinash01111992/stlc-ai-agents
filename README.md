@@ -16,7 +16,7 @@ A QA engineer types a plain-language request such as *"Automate all test cases f
 
 ### 01 · System context
 
-![System context](docs/architecture/01-system-context.png)
+![System context](docs/architecture/01-system-context.png?v=2)
 
 A QA engineer interacts through a **Next.js + CopilotKit** chat UI that streams agent progress in real time (AG-UI protocol). The backend is a **FastAPI** service on port 8089. Agents connect outward to three external systems:
 
@@ -30,7 +30,7 @@ Authentication uses **Microsoft Entra ID**: the engineer logs in once with `az l
 
 ### 02 · Layered architecture
 
-![Layered architecture](docs/architecture/02-layered-architecture.png)
+![Layered architecture](docs/architecture/02-layered-architecture.png?v=2)
 
 The system is organised into five layers:
 
@@ -46,7 +46,7 @@ The system is organised into five layers:
 
 ### 03 · Request routing
 
-![Request routing](docs/architecture/03-request-routing.png)
+![Request routing](docs/architecture/03-request-routing.png?v=2)
 
 Every message from the UI passes through the same routing path:
 
@@ -63,7 +63,7 @@ Every message from the UI passes through the same routing path:
 
 ### 04 · Agent interaction (sequence)
 
-![Agent interaction](docs/architecture/04-agent-interaction.png)
+![Agent interaction](docs/architecture/04-agent-interaction.png?v=2)
 
 The sequence diagram above shows a full request lifecycle from the engineer's first message to the final outcome recorded in context.
 
@@ -71,13 +71,13 @@ The sequence diagram above shows a full request lifecycle from the engineer's fi
 
 ### 05 · End-to-end flow
 
-![End-to-end flow](docs/architecture/05-end-to-end-flow.png)
+![End-to-end flow](docs/architecture/05-end-to-end-flow.png?v=2)
 
 ---
 
 ### 06 · Automation pipeline
 
-![Automation pipeline](docs/architecture/06-automation-pipeline.png)
+![Automation pipeline](docs/architecture/06-automation-pipeline.png?v=2)
 
 The automation pipeline runs in a fixed order with feedback loops at failure points:
 
@@ -95,7 +95,7 @@ Orchestrator
 
 ### 07 · HITL governance
 
-![HITL governance](docs/architecture/07-hitl-governance.png)
+![HITL governance](docs/architecture/07-hitl-governance.png?v=2)
 
 Three hard rules, enforced system-wide via `shared-instructions/hitl-gates.md`:
 
@@ -114,7 +114,7 @@ Two enforcement mechanisms:
 
 ### 08 · Authentication
 
-![Authentication](docs/architecture/08-authentication.png)
+![Authentication](docs/architecture/08-authentication.png?v=2)
 
 Two parallel auth paths run from a single engineer sign-in:
 
@@ -129,7 +129,7 @@ Two parallel auth paths run from a single engineer sign-in:
 
 ### 09 · Production deployment
 
-![Production deployment](docs/architecture/09-production-deployment.png)
+![Production deployment](docs/architecture/09-production-deployment.png?v=2)
 
 Production topology on **Azure Container Apps / AKS** (private VNet):
 
@@ -143,7 +143,7 @@ Production topology on **Azure Container Apps / AKS** (private VNet):
 
 ### 10 · Release flow
 
-![Release flow](docs/architecture/10-release-flow.png)
+![Release flow](docs/architecture/10-release-flow.png?v=2)
 
 ```
 feature/* branch
