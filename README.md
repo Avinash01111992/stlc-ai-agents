@@ -162,10 +162,11 @@ feature/* branch
 ## Tech stack
 
 ### AI & Agents
+- **Microsoft Agent Framework (MAF)** — open-source SDK and runtime for multi-agent orchestration (.NET + Python), used to build and coordinate the specialist agents
 - Azure AI Foundry (gpt-5.4), hosted Test Design agent
-- LangGraph-style orchestration with shared context memory
 - LLM intent classification and specialist agent routing
 - MCP (Model Context Protocol) for Playwright and Azure DevOps
+- AG-UI protocol for real-time agent-to-UI streaming (natively supported by MAF)
 
 ### Frontend & Streaming
 - Next.js, CopilotKit, AG-UI streaming protocol
@@ -191,6 +192,9 @@ feature/* branch
 ---
 
 ## Key design decisions
+
+**Why Microsoft Agent Framework (MAF)?**
+MAF provides first-class support for human-in-the-loop approval flows, long-running session state, AG-UI streaming and MCP integrations — exactly the patterns this system needs. Its hosted agent support in Azure AI Foundry Agent Service also means the Test Design agent can run in a production-grade, observable environment without custom infrastructure.
 
 **Why HITL at every gate?**
 Automated test infrastructure can cause real damage — closing bugs that aren't fixed, publishing incorrect test results, or committing bad scripts to main. Every irreversible action requires an explicit engineer approval. The agents prepare and preview; humans confirm.
